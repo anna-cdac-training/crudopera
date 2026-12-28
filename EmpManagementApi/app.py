@@ -43,5 +43,15 @@ def get_employee(employee_id):
     else:
         return {"message": "Employee not found"}, 404
 
+@app.post("/employees")
+def add_employee():
+    from flask import request
+    new_employee = request.get_json()
+    new_employee["id"] = len(employees) + 1
+    employees.append(new_employee)
+    return new_employee, 201
+
+
+
 if __name__=="__main__":
     app.run(debug=True)
